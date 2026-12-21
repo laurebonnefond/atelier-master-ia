@@ -1,9 +1,12 @@
 /* Python (Pyodide) dans un worker : la page reste fluide pendant le chargement et l'exécution */
-const base = new URL('py/', self.location.href).href;
-importScripts(base + 'pyodide.js');
+// Version web : distribution officielle Pyodide épinglée.
+const base = 'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/';
 let pyP = null;
 const loaded = new Set();
-const init = () => pyP || (pyP = loadPyodide({ indexURL: base }));
+const init = () => pyP || (pyP = (async () => {
+  importScripts(base + 'pyodide.js');
+  return loadPyodide({ indexURL: base });
+})().catch(err => { pyP = null; throw err; }));
 self.onmessage = async (e) => {
   const { id, kind, need = [], pre = '', code = '' } = e.data;
   try {
