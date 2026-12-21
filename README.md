@@ -2,7 +2,11 @@
 
 Projet pédagogique personnel de Laure, réalisé avec l’aide de ChatGPT. Il ne s’agit pas d’un produit officiel d’OpenAI.
 
-## Démarrer (Windows 11)
+## Version web GitHub Pages
+
+Le moteur Python (Pyodide 0.26.4) et ses paquets sont chargés à la demande depuis le CDN officiel jsDelivr. Une connexion Internet est donc nécessaire pour le laboratoire Python. Le code Python est exécuté dans le navigateur, et SQL reste local. L’archive ZIP d’origine contient toujours les bibliothèques pour une utilisation locale hors ligne.
+
+## Démarrer (Windows 11, archive ZIP d'origine)
 
 1. Extraire entièrement le ZIP dans un dossier de ton choix.
 2. Ouvrir le dossier Atelier_Master_IA_Laure.
@@ -40,7 +44,7 @@ Les 107 fiches contiennent deux nouveaux accordéons : explication en mots simpl
 
 Les **107 chapitres et 187 exercices initiaux** sont issus du ZIP fourni, Atelier Master IA (1).zip. La refonte crée une nouvelle interface et des synthèses originales : 107 idées clés, analogies, comparatifs, schémas à réordonner, questions de restitution ; 32 nouveaux QCM pour les chapitres qui n'en avaient pas (219 exercices/QCM au total).
 
-Les approfondissements et les exemples du ZIP restent accessibles en accordéon. Les moteurs SQL et Python et le simulateur API sont repris/adaptés du support fourni. Les dépendances locales Pyodide, NumPy, pandas, SQLAlchemy et sql.js sont conservées : aucune installation de paquets ni connexion Internet nécessaire pour les activités incluses dans cet atelier. Le premier démarrage de Python peut prendre quelques secondes. Exécuter uniquement tes propres exemples de code, et jamais de données réelles ou de secrets.
+Les approfondissements et les exemples du ZIP restent accessibles en accordéon. Les moteurs SQL et Python et le simulateur API sont repris/adaptés du support fourni. Dans le ZIP d’origine, les dépendances Pyodide, NumPy, pandas, SQLAlchemy et sql.js sont embarquées. Dans le dépôt web, Pyodide et ses paquets sont chargés depuis le CDN officiel ; aucune installation manuelle n’est nécessaire. Le premier démarrage de Python peut prendre quelques secondes. Exécuter uniquement tes propres exemples de code, et jamais de données réelles ou de secrets.
 
 ## Contrôles effectués
 
