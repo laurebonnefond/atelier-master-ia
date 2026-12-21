@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier Master IA × ChatGPT · Carnet de Laure</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="jeu.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand"><div class="brandmark" aria-hidden="true">✳</div><div><h1>Atelier Master IA <span class="chat-credit">× ChatGPT</span></h1><p id="gtxt">Carnet interactif de Laure</p></div></div>
+    <nav id="modes" aria-label="Navigation principale">
+      <button data-v="accueil" aria-pressed="true">Vue d’ensemble</button>
+      <button data-v="cours" aria-pressed="false">Fiches</button>
+      <button data-v="cible" aria-pressed="false">Révision ciblée</button>
+      <button data-v="python" aria-pressed="false">Python</button>
+      <button data-v="sql" aria-pressed="false">SQL</button>
+      <button data-v="api" aria-pressed="false">API</button>
+      <button data-v="jeu" aria-pressed="false">🧩 Briques</button>
+      <button data-v="escape" aria-pressed="false">🔐 Escape games</button>
+    </nav>
+  </div>
+  <div class="gbar" aria-hidden="true"><b id="gbar"></b></div>
+</header>
+<div class="wrap wide">
+  <aside id="side" hidden>
+    <div class="sidebar-title">Mon parcours</div>
+    <div id="tabs" class="tabs" role="group" aria-label="Matières"></div>
+    <label for="q">Rechercher une notion</label>
+    <input id="q" type="search" placeholder="ex. HAVING, venv, async">
+    <div class="legend"><span><i class="dot"></i>À voir</span><span><i class="dot revoir"></i>À revoir</span><span><i class="dot acquis"></i>Acquis</span></div>
+    <div id="chlist"></div>
+  </aside>
+  <main id="main"></main>
+</div>
+<script src="configuration.js"></script><script src="cours.js"></script><script src="explications.js"></script><script src="enrichissements.js"></script><script src="sql-asm.js"></script><script src="missions.js"></script><script src="revisions-jeu.js"></script><script src="jeu.js"></script><script src="escape.js"></script><script src="app.js"></script>
+</body></html>

@@ -1,0 +1,7 @@
+# Supports originaux et données personnelles : ne pas publier.
+sources/
+*.pdf
+.env
+.env.*
+.venv/
+__pycache__/
