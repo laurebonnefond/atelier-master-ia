@@ -1,0 +1,64 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Atelier V7 — Python interactif</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7fa;color:#17263a;font:17px/1.6 system-ui,sans-serif}main{max-width:900px;margin:auto;padding:18px}header,section{background:white;border:1px solid #dce3eb;border-radius:16px;padding:20px;margin-bottom:16px}h1,h2,h3{line-height:1.25}a{color:#075b9c}button,select,input{font:inherit;min-height:48px;padding:8px 14px;border:1px solid #8294a8;border-radius:9px;background:white;color:#17263a}button{cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #2563eb}button:hover{background:#e8f1fa}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#17263a;color:#fff;padding:15px;border-radius:10px;font-size:15px}code{overflow-wrap:anywhere}summary{cursor:pointer;padding:12px 0;font-weight:650} .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.node{border:1px solid #9aafc4;border-radius:8px;padding:10px;background:#edf4fb}.active{background:#d1fae5;border-color:#08794e}.bad{color:#a32020}.good{color:#087044}.options{display:grid;gap:8px}.options button{text-align:left}.muted{color:#526174}output{display:block;white-space:pre-wrap;padding:12px;background:#edf4fb;border-radius:8px;margin:12px 0}label{display:block}nav{display:flex;flex-wrap:wrap;gap:14px}@media(max-width:600px){main{padding:10px}section,header{padding:14px}}
+</style></head><body><main><header><a href="index.html">← Atelier principal</a><h1>V7 · Python, du fichier à l’objet</h1><p>Comprendre, manipuler, vérifier. Exemples fictifs de prévention. Les simulateurs expliquent la logique Python sans exécuter de code arbitraire.</p><nav><a href="#modules">Modules</a><a href="#classes">Classes</a><a href="#quiz">Quiz</a></nav></header>
+<section id="modules"><h2>1. Modules, packages, imports et pip</h2><p>Un module est généralement un fichier Python réutilisable. Un package organise des modules : un package classique contient __init__.py (les packages namespace peuvent s’en passer). Imagine un classeur de protocoles : le dossier est le package, chaque fiche est un module, chaque procédure une fonction.</p><pre>preventia/
+  main.py
+  risques/
+    __init__.py
+    bruit.py</pre><pre># risques/bruit.py
+def calcul(x):
+    return x * 2
+
+if __name__ == "__main__":
+    print("Test")
+
+# main.py
+from risques.bruit import calcul
+print(calcul(4))</pre><p>Après <code>from</code> : le chemin du module. Après <code>import</code> : le nom à récupérer. Le bloc protégé ne s’exécute que si ce module est le point d’entrée. Le code non protégé au niveau du module peut s’exécuter lors de l’import.</p><div class="flow" id="flow"><span class="node">main.py</span> → <span class="node">risques/bruit.py</span> → <span class="node">calcul(4)</span> → <span class="node">8</span></div><h3>Simulateur : lancer ou importer</h3><button id="direct">Lancer bruit.py</button> <button id="importer">Lancer main.py</button> <button id="next">Étape suivante</button><output id="trace" aria-live="polite">Choisis un scénario.</output>
+<h3>Installer ≠ importer</h3><pre>python -m pip install pandas
+python -m pip list
+python -m pip uninstall pandas
+# Dans le fichier Python :
+import pandas as pd</pre><p>pip installe dans l’environnement Python choisi, généralement depuis PyPI. import rend un nom disponible dans le programme. math est fourni avec Python.</p><button id="install">Simuler pip install pandas</button> <button id="imp">Simuler import pandas as pd</button> <button id="resetpip">Réinitialiser</button><output id="pipout" aria-live="polite">Environnement fictif neuf.</output>
+<details><summary>Mini-exercice : importer surface depuis calcul.py</summary><p>Écris ta réponse avant de regarder la correction.</p><textarea aria-label="Réponse import" rows="2" style="width:100%;font:inherit"></textarea><details><summary>Correction</summary><pre>from calcul import surface</pre></details></details></section>
+<section id="classes"><h2>2. Classes, objets, méthodes et héritage</h2><p>Une classe est un modèle de fiche entreprise. Une instance est une fiche remplie pour une entreprise précise. Un attribut est une information de cette fiche ; une méthode est une action définie par la classe. self désigne l’instance concernée. __init__ initialise ses attributs.</p><pre>class Mesure:
+    def __init__(self, valeur):
+        self.valeur = valeur
+
+    def doubler(self):
+        return self.valeur * 2
+
+    def modifier(self):
+        self.valeur *= 2
+
+    def __str__(self):
+        return str(self.valeur)
+
+m = Mesure(10)</pre><h3>Simulateur : valeur retournée ou attribut modifié</h3><label>Valeur initiale <input id="val" type="number" value="10" min="-1000" max="1000"></label><button id="newobj">Créer m</button> <button id="ret">m.doubler()</button> <button id="mut">m.modifier()</button><output id="objout" aria-live="polite">m.valeur = 10</output>
+<h3>Héritage : « est un »</h3><pre>class Professionnel:
+    def __init__(self, nom):
+        self.nom = nom
+
+class Infirmier(Professionnel):
+    def __init__(self, nom, service):
+        super().__init__(nom)
+        self.service = service</pre><div class="flow"><span class="node">Professionnel (parent)</span> → <span class="node">Infirmier (enfant)</span> → <span class="node">Instance</span></div><button id="herit">Créer Infirmier("Alice", "Urgences")</button><output id="heritout" aria-live="polite">L’objet n’est pas encore créé.</output>
+<h3>Composition : « a des »</h3><pre>class Entreprise:
+    def __init__(self):
+        self.mesures = []
+
+e = Entreprise()
+e.mesures.append(Mesure(82))
+e.mesures.append(Mesure(91))
+print(e.mesures[1].valeur)</pre><div class="flow"><span class="node">Entreprise</span> → <span class="node">Liste de mesures</span> → <span class="node">Mesure 82 / Mesure 91</span></div><button id="add">Ajouter une mesure fictive</button> <button id="clear">Vider la liste</button><output id="listout" aria-live="polite">[]</output>
+<h3>Corrélation SQLAlchemy</h3><pre>from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
+
+class Base(DeclarativeBase):
+    pass
+
+class Entreprise(Base):
+    __tablename__ = "entreprise"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    nom: Mapped[str]</pre><p>Entreprise hérite de Base et bénéficie du mapping ORM. Une instance représente une entreprise ; elle ne devient persistante qu’après les opérations de session appropriées. Une relation ORM peut représenter les mesures associées, sans impliquer automatiquement une composition stricte.</p><details><summary>Mini-exercice : modifier réellement la valeur</summary><textarea aria-label="Réponse méthode" rows="3" style="width:100%;font:inherit"></textarea><details><summary>Correction</summary><pre>def doubler(self):
+    self.valeur *= 2</pre></details></details></section>
+<section id="quiz"><h2>3. Quiz — 20 questions</h2><p>Choisis une réponse par question, puis lis la correction. Les questions à réponses multiples du chat sont reformulées en choix unique.</p><div id="quizbox"></div><button id="restart">Recommencer le quiz</button><output id="score" aria-live="polite"></output></section></main><script src="v7-python.js"></script></body></html>
