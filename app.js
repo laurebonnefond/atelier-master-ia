@@ -227,6 +227,7 @@ function renderChapter(){
   main.innerHTML=`<div class="crumb">${esc(c.t)} / ${esc(p.t.replace(/^Partie \d+ · /,''))}</div>
   <div class="chead"><div><div class="kicker">FICHE ${idx+1} / ${ALL.length}</div><h2>${esc(ch.t)}</h2></div><div class="status" role="group" aria-label="État de maîtrise">${[['voir','À voir'],['revoir','À revoir'],['acquis','Acquis']].map(([k,l])=>`<button data-s="${k}" aria-pressed="${stv===k}">${l}</button>`).join('')}</div></div>
   ${ficheToolbar(ch)}
+  ${["py-mod","py-class"].includes(ch.id)?`<p><a class="panel" style="display:block" href="v7-python.html#${ch.id==="py-mod"?"modules":"classes"}">V7 · Cours approfondi interactif →</a></p>`:""}
   <nav class="stepnav"><a href="#comprendre">Comprendre</a><a href="#manipuler">Manipuler</a><a href="#verifier">Vérifier</a></nav>
   <section class="blk" id="comprendre"><div class="concept"><div class="kicker">L’IDÉE CLÉ</div><p>${esc(f.core)}</p></div>
   <div class="twocol"><div class="analogy panel"><h3>Analogie terrain</h3><p>${esc(f.analogy)}</p></div><div class="compare panel"><h3>Ne pas confondre</h3><p>${esc(f.contrast)}</p></div></div>
