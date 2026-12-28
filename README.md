@@ -1,5 +1,9 @@
 # Atelier Master IA × ChatGPT — Carnet interactif de Laure
 
+## V7 — extension Python
+
+[Parcours interactif Python](https://laurebonnefond.github.io/atelier-master-ia/v7-python.html) : deux chapitres approfondis, simulateurs JavaScript, 20 questions et mini-exercices corrigés. Les fiches V6 et leur progression restent intactes. Les nouveaux simulateurs ne lancent pas Python ; utiliser le laboratoire existant pour exécuter le code. Le score du nouveau quiz est conservé pendant la session de page uniquement. Les statistiques V6 ci-dessous excluent cette extension.
+
 **[Ouvrir l’atelier en ligne](https://laurebonnefond.github.io/atelier-master-ia/)**
 
 Projet pédagogique personnel de Laure, réalisé avec l’aide de ChatGPT pour réviser les fondamentaux du Mastère IA, Data & Dev. Ce n’est pas un produit officiel d’OpenAI.
